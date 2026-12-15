@@ -36,7 +36,10 @@ function Install-ZipExecutable {
 }
 # Prefer an existing Python installation; do not assume Winget or the Store.
 $python = $null
+$localPython = Join-Path $env:LOCALAPPDATA 'Programs\Python\Python312\python.exe'
+if (Test-Path $localPython) { $python = $localPython }
 foreach ($candidate in @('py','python')) {
+  if ($python) { break }
   $cmd = Get-Command $candidate -ErrorAction SilentlyContinue
   if (-not $cmd) { continue }
   try {
@@ -103,6 +106,7 @@ $root = 'ROOT_REPLACED'
 $data = Join-Path $env:LOCALAPPDATA 'LayerFetch'
 $config = Get-Content (Join-Path $data 'config.json') -Raw | ConvertFrom-Json
 $env:LAYERFETCH_SHELL = $config.shell
+$env:LAYERFETCH_PANEL_ROWS = [string]$config.panel_rows
 Set-Location $root
 & (Join-Path $data 'wezterm\wezterm-gui.exe') --config-file (Join-Path $root 'config\wezterm.lua')
 '@.Replace('ROOT_REPLACED',$root.Replace("'","''"))
