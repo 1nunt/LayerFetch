@@ -1,0 +1,23 @@
+# Local runtime and private wallpaper data
+runtime/
+models/
+bin/
+.venv/
+__pycache__/
+*.pyc
+*.log
+*.tmp
+*.bmp
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.gif
+*.exe
+*.dll
+*.onnx
+*.xml
+.env*
+*.zip
+*.pdb
+*.ansi
