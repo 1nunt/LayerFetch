@@ -73,6 +73,7 @@ $wezName = "WezTerm-windows-$wezTag.zip"
 $wezBase = "https://github.com/wezterm/wezterm/releases/download/$wezTag"
 $checksumUrl = "$wezBase/$wezName.sha256"
 $checksum = (Invoke-WebRequest -UseBasicParsing -Uri $checksumUrl).Content
+if ($checksum -is [byte[]]) { $checksum = [Text.Encoding]::ASCII.GetString($checksum) }
 if ($checksum -notmatch '([a-fA-F0-9]{64})') { throw 'Official WezTerm SHA256 checksum unavailable' }
 $tmp = Join-Path $env:TEMP 'layerfetch-wezterm.zip'
 Get-VerifiedFile -Uri "$wezBase/$wezName" -Hash $Matches[1] -Target $tmp
