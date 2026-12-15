@@ -5,12 +5,13 @@ local data = (os.getenv('LOCALAPPDATA') or (home .. '/AppData/Local')) .. '/Laye
 local python = data .. '/.venv/Scripts/python.exe'
 local root = wezterm.config_dir .. '/..' -- config/ is nested below repository root
 local shell = os.getenv('LAYERFETCH_SHELL') or 'powershell'
+local panel_rows = tonumber(os.getenv('LAYERFETCH_PANEL_ROWS')) or 15
 local shell_args = shell == 'cmd' and {'cmd.exe','/Q'} or {'powershell.exe','-NoLogo'}
 local last_tag = ''
 
 wezterm.on('gui-startup', function()
   local tab, pane, window = wezterm.mux.spawn_window{args=shell_args}
-  pane:split{direction='Top',size=15,args={python,'-m','src.monitor'},cwd=root}
+  pane:split{direction='Top',size=panel_rows,args={python,'-m','src.monitor'},cwd=root}
   pane:activate()
 end)
 
