@@ -13,4 +13,4 @@ def layer_wallpaper(path=None):
 
 def fingerprint(file):
     stat = file.stat()
-    return (stat.st_mtime_ns, stat.st_size)
+    return (stat.st_mtime_ns, stat.st_size, stat.st_ino)

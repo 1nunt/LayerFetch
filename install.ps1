@@ -1,6 +1,6 @@
 # LayerFetch installer: user-local, no Store, no Winget, never modifies Layer.
 [CmdletBinding()]
-param()
+param([string]$ShortcutDirectory = [Environment]::GetFolderPath("DesktopDirectory"))
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
 $root = Split-Path -Parent $MyInvocation.MyCommand.Path
@@ -99,17 +99,5 @@ try {
 if (-not (Test-Path (Join-Path $data 'config.json'))) {
   Copy-Item (Join-Path $root 'config\settings.example.json') (Join-Path $data 'config.json')
 }
-$launcher = Join-Path $data 'launch.ps1'
-$launchContent = @'
-$ErrorActionPreference = 'Stop'
-$root = 'ROOT_REPLACED'
-$data = Join-Path $env:LOCALAPPDATA 'LayerFetch'
-$config = Get-Content (Join-Path $data 'config.json') -Raw | ConvertFrom-Json
-$env:LAYERFETCH_SHELL = $config.shell
-$env:LAYERFETCH_PANEL_ROWS = [string]$config.panel_rows
-Set-Location $root
-& (Join-Path $data 'wezterm\wezterm-gui.exe') --config-file (Join-Path $root 'config\wezterm.lua')
-'@.Replace('ROOT_REPLACED',$root.Replace("'","''"))
-[IO.File]::WriteAllText($launcher,$launchContent)
-Write-Host 'LayerFetch installed. Launch with:' $launcher
-Write-Host 'The original WallFetch and Layer installations were not changed.'
+& (Join-Path $root 'scripts\setup-launcher.ps1') -ShortcutDirectory $ShortcutDirectory
+Write-Host 'LayerFetch installed. Open LayerFetch - PowerShell or LayerFetch - CMD.'

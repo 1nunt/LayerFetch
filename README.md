@@ -52,8 +52,10 @@ Clone or download this repository to a location of your choice. In PowerShell:
 
 ```powershell
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\install.ps1
-& "$env:LOCALAPPDATA\LayerFetch\launch.ps1"
+powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File "$env:LOCALAPPDATA\LayerFetch\launch.ps1"
 ```
+
+Open **LayerFetch - PowerShell** or **LayerFetch - CMD** from the desktop. Keep the project folder in place. Each shortcut starts a new window with the live panel.
 
 Installation is **user-local**. Dependencies are installed in
 `%LOCALAPPDATA%\LayerFetch`. Your original WallFetch and Layer installations
@@ -66,7 +68,7 @@ After installation, from the repository root:
 
 ```powershell
 & "$env:LOCALAPPDATA\LayerFetch\.venv\Scripts\python.exe" -m src.main --once
-& "$env:LOCALAPPDATA\LayerFetch\launch.ps1"
+powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File "$env:LOCALAPPDATA\LayerFetch\launch.ps1"
 ```
 
 ## Customization

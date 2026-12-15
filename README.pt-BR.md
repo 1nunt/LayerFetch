@@ -44,8 +44,10 @@ Baixe este repositório como ZIP ou clone. Abra o PowerShell na pasta do projeto
 
 ```powershell
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\install.ps1
-& "$env:LOCALAPPDATA\LayerFetch\launch.ps1"
+powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File "$env:LOCALAPPDATA\LayerFetch\launch.ps1"
 ```
+
+Use os atalhos **LayerFetch - PowerShell** e **LayerFetch - CMD** na área de trabalho. Mantenha a pasta do projeto no local de instalação. Cada atalho inicia uma nova janela com o painel ativo.
 
 O instalador cria uma pasta separada em `%LOCALAPPDATA%\LayerFetch`.
 Ele **não altera** a instalação existente do Layer ou do WallFetch.

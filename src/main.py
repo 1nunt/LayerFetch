@@ -38,7 +38,7 @@ def generate(config=None, wallpaper=None):
          "portrait": str(image_path), "mode": mode}, indent=2
     ).encode("utf-8"))
     # Keep no more than 4 recent generated portraits.
-    old_files = sorted(DATA.glob("portrait-*.png"), key=lambda p: p.stat().st_mtime_ns)
+    old_files = sorted(DATA.glob("portrait-*.png"), key=lambda p: p.name)
     for old in old_files[:-4]:
         old.unlink(missing_ok=True)
     return {"image": str(image_path), "mode": mode, "accent": accent}
