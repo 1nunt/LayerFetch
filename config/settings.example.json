@@ -1,0 +1,11 @@
+{
+  "portrait_size": 384,
+  "detector_max_side": 1024,
+  "face_threshold": 0.72,
+  "face_padding": 1.19,
+  "interval_seconds": 0.6,
+  "random_patches": 6,
+  "accent_brightness": 240,
+  "shell": "powershell",
+  "panel_rows": 15
+}
