@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 160" role="img" aria-labelledby="t d">
+<title id="t">LayerFetch</title><desc id="d">Layered terminal window and dynamic wallpaper symbol.</desc>
+<defs><linearGradient id="g" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#72e2d1"/><stop offset="1" stop-color="#a58dff"/></linearGradient></defs>
+<rect x="8" y="20" width="112" height="112" rx="25" fill="#10121e"/>
+<rect x="32" y="37" width="70" height="52" rx="9" fill="none" stroke="url(#g)" stroke-width="8"/>
+<path d="m41 59 12 10-12 10M62 82h23" fill="none" stroke="#e9f1fa" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M38 104h66" stroke="#a58dff" stroke-width="8" stroke-linecap="round"/>
+<text x="150" y="102" font-family="Segoe UI,Arial,sans-serif" font-weight="700" font-size="65" fill="#e8ecf9">Layer<tspan fill="#72e2d1">Fetch</tspan></text>
+</svg>
