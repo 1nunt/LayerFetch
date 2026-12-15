@@ -1,0 +1,29 @@
+name: Tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  unit:
+    runs-on: windows-latest
+    strategy:
+      matrix:
+        python-version: ['3.11', '3.12', '3.13']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v
+      - name: Compile source
+        run: python -m compileall -q src
+      - name: Dependency smoke test
+        if: matrix.python-version == '3.12'
+        run: |
+          python -m pip install -r requirements.txt
+          python -c "import cv2, numpy; print(cv2.__version__, numpy.__version__)"
